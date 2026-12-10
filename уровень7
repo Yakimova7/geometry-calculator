@@ -1,0 +1,27 @@
+def team_mood(staff):
+    scores = {
+        "счета": 1,
+        "финансы": 2,
+        "столовая": 10,
+        "регулирование": 3,
+        "торговля": 6,
+        "смена": 6,
+        "есть": 8,
+        "розничная торговля": 5,
+        "уборка": 4,
+        "разгуляй": 25
+    }
+    
+    total_score = 0
+    for employee, department in staff.items():
+        dept_key = department.strip().lower()
+        
+        if dept_key in scores:
+            total_score += scores[dept_key]
+
+    if total_score <= 80:
+        return "убей меня сейчас"
+    elif 80 < total_score < 100:
+        return "я справлюсь с этим"
+    else:
+        return "пора веселиться!!"

@@ -1,0 +1,9 @@
+import string
+def rot13(message):
+    lower = string.ascii_lowercase
+    upper = string.ascii_uppercase
+    trans_table = str.maketrans(
+        lower + upper,
+        lower[13:] + lower[:13] + upper[13:] + upper[:13]
+    )
+    return message.translate(trans_table)
