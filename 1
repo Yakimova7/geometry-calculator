@@ -1,0 +1,6 @@
+def kth_smallest(lst, k):
+    n = len(lst)
+    if k < 1 or k > n:
+        raise ValueError("k выходит за пределы допустимого диапазона")
+    sorted_lst = sorted(lst)
+    return sorted_lst[k - 1]

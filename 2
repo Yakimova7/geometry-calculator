@@ -1,0 +1,39 @@
+import pytest
+from module import kth_smallest 
+
+def test_kth_smallest_basic():
+    lst = [3, 1, 2]
+    k = 1
+    assert result == 1
+
+def test_kth_smallest_max_index():
+    lst = [1, 2, 3]
+    k = 3
+    result = kth_smallest(lst, k)
+    assert result == 3
+
+def test_kth_smallest_with_duplicates():
+    lst = [2, 1, 2]
+    k = 
+    result = kth_smallest(lst, k)
+    assert result == 1
+
+def test_kth_smallest_single_element():
+    lst = [0]
+    k = 1
+    result = kth_smallest(lst, k)
+    assert result == 0
+
+def test_kth_smallest_k_zero_raises_error():
+    with pytest.raises(ValueError):
+        kth_smallest([0], 0)
+
+def test_kth_smallest_k_out_of_bounds_raises_error():
+    with pytest.raises(ValueError):
+        kth_smallest([4], 2)
+
+def test_kth_smallest_does_not_mutate_original():
+    lst = [3, 1, 2]
+    lst_copy = lst.copy()
+    kth_smallest(lst, 2)
+    assert lst == lst_copy
