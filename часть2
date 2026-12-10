@@ -1,0 +1,30 @@
+class Neighborhood:
+
+    def __init__(self, data):
+        n = len(data)
+        if n == 0 or any(len(row) != len(data[0]) for row in data):
+            raise ValueError("Массив должен быть непустым прямоугольным")
+        self.data = [list(row) for row in data]
+        self.n = n
+        self.m = len(data[0])
+
+    def _neighbors_1(self, i, j):
+        res = []
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                if di == 0 and dj == 0:
+                    continue
+                p, q = i + di, j + dj
+                if 0 <= p < self.n and 0 <= q < self.m:
+                    res.append(self.data[p][q])
+        return res
+
+    def replace_with_sum_of_1_neighborhood(self):
+        new = [[0] * self.m for _ in range(self.n)]
+        for i in range(self.n):
+            for j in range(self.m):
+                new[i][j] = sum(self._neighbors_1(i, j))
+        return new
+
+    def __repr__(self):
+        return f"Neighborhood({self.data!r})"
