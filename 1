@@ -1,0 +1,18 @@
+n = int(input("Введите количество чисел N: "))
+a = []
+for i in range(n):
+    a.append(int(input(f"Введите число {i + 1}: ")))
+
+count = 0
+total = 0
+sum_prev = a[0]  
+
+for i in range(1, n):
+    avg_prev = sum_prev / i 
+    if a[i] > avg_prev:
+        count += 1
+        total += a[i]
+    sum_prev += a[i]
+
+print(f"Количество элементов, больших среднего арифметического предыдущих: {count}")
+print(f"Сумма таких элементов: {total}")
